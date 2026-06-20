@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Barryvdh\DomPDF\Facade\Pdf;
 
 class ProductController extends Controller
 {
@@ -88,5 +89,14 @@ class ProductController extends Controller
         $product = \App\Models\Product::findOrFail($id);
         $product->delete();
         return redirect()->route('products.index')->with('sucees','barang berhasil dihapus');
+    }
+
+    //fungsi Download Pdf
+    public function downloadPdf(){
+        //ambil semjua data tabel products
+        $products = \App\Models\product::all();
+        //muat halaman view khusus (html+css)dan gunakan data products
+        $pdf = Pdf::loadView('products/product_pdf',compact('products')); 
+        return $pdf->download('Laporan-Data-Product-MNAFBouquet.pdf');
     }
 }
